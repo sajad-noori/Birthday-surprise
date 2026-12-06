@@ -110,13 +110,14 @@ footer{padding:35px 0 55px;text-align:center;color:#a98fa3;font-size:.75rem;lett
  tick();setInterval(tick,1000);
  const btn=document.getElementById('surpriseBtn'),msg=document.getElementById('surpriseText');btn.addEventListener('click',()=>{msg.classList.toggle('show');btn.textContent=msg.classList.contains('show')?'A little more love for you ♡':'Open your little surprise ✨'});
  const musicBtn=document.getElementById('musicBtn'),status=document.getElementById('musicStatus'),player=document.getElementById('player');let playing=false;
- function startMusic(){if(playing)return;player.innerHTML='<iframe title="Birthday song" width="1" height="1" src="https://www.youtube-nocookie.com/embed/tlEAEJKIatc?autoplay=1&loop=1&playlist=tlEAEJKIatc" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>';musicBtn.textContent='♫ Song playing';status.textContent='Enjoy this little soundtrack ♡';playing=true}
+ function startMusic(){if(playing)return;player.innerHTML='<iframe title="Birthday song" width="1" height="1" src="https://www.youtube-nocookie.com/embed/tlEAEJKIatc?autoplay=1&mute=0&playsinline=1&loop=1&playlist=tlEAEJKIatc" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>';musicBtn.textContent='♫ Song playing';status.textContent='Enjoy this little soundtrack ♡';playing=true}
  function pauseMusic(){player.innerHTML='';musicBtn.textContent='♫ Play our song';status.textContent='Song paused';playing=false}
- // Browsers block audible autoplay, so begin as soon as she first interacts with the page.
- document.addEventListener('pointerdown',e=>{if(e.target!==musicBtn&&!musicBtn.contains(e.target))startMusic()},{once:true});
- document.addEventListener('keydown',startMusic,{once:true});
+ // Best-effort audible autoplay on page load. Browser settings may block sound until interaction.
+ status.textContent='Trying to start your song ♡';
+ startMusic();
+ document.addEventListener('pointerdown',e=>{if(!playing&&e.target!==musicBtn&&!musicBtn.contains(e.target))startMusic()},{once:true});
+ document.addEventListener('keydown',()=>{if(!playing)startMusic()},{once:true});
  musicBtn.addEventListener('click',()=>{if(playing)pauseMusic();else startMusic()});
- status.textContent='Your song will start when you first tap anywhere ♡';
  const field=document.getElementById('petals');const symbols=['✧','♡','✦','·'];function petal(){const el=document.createElement('span');el.className='petal';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.left=Math.random()*100+'vw';el.style.fontSize=(10+Math.random()*13)+'px';el.style.setProperty('--drift',(Math.random()*150-75)+'px');el.style.animationDuration=(9+Math.random()*9)+'s';field.appendChild(el);setTimeout(()=>el.remove(),19000)}setInterval(petal,850);
 })();
 </script>
