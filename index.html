@@ -137,6 +137,39 @@ footer{border-top-color:#b65b7b24;color:#98617b}
 .photo-flourish{color:#d76f9b;letter-spacing:.45em;font-size:1.15rem;margin-top:14px}
 @media(max-width:600px){.photo-frame{padding:9px 9px 16px}.photo-frame img{min-height:220px;max-height:70vh}}
 
+/* A tiny 29th-birthday cake — kept inside the photo section */
+.aufi-cake{
+  width:min(100%,360px);margin:38px auto 45px;position:relative;
+  padding:26px 18px 20px;text-align:center;
+  border:1px solid #f1c6d9;border-radius:32px;
+  background:linear-gradient(145deg,#fffafd,#ffeaf3 58%,#fff7fb);
+  box-shadow:0 18px 48px #bd5d871c,inset 0 0 0 5px #fff8fc;
+  overflow:hidden;
+}
+.aufi-cake:before,.aufi-cake:after{content:"✧";position:absolute;color:#d98bb0;font-size:1.35rem;top:18px}
+.aufi-cake:before{left:22px}.aufi-cake:after{right:22px;content:"♡"}
+.cake-age{font:italic 1.45rem 'Cormorant Garamond',serif;color:#c45e8c;letter-spacing:.12em;margin-bottom:4px}
+.cake-candles{height:54px;display:flex;justify-content:center;align-items:flex-end;gap:13px;position:relative;z-index:2}
+.cake-candle{width:18px;height:43px;border-radius:7px 7px 3px 3px;display:grid;place-items:center;position:relative;color:#fff;font:700 .8rem 'DM Sans',sans-serif;box-shadow:inset 3px 0 5px #fff8}
+.cake-candle:before{content:"";position:absolute;width:9px;height:13px;border-radius:80% 15% 80% 15%;background:radial-gradient(circle at 65% 65%,#fff7b5 0 20%,#ffc35d 48%,#ef8c55 80%);top:-17px;left:4px;transform:rotate(45deg);filter:drop-shadow(0 0 6px #ffc36b99)}
+.candle-two{background:repeating-linear-gradient(135deg,#e78caf 0 6px,#fff0f6 6px 11px)}
+.candle-nine{background:repeating-linear-gradient(135deg,#d9a0d0 0 6px,#fff1fa 6px 11px)}
+.cake-topper{color:#d36b9b;font-size:1.5rem;line-height:1;margin:1px auto -1px}
+.cake-top{width:190px;height:24px;margin:0 auto -2px;border-radius:50% 50% 12px 12px;background:linear-gradient(180deg,#fffafd,#f6c7dc);border:1px solid #eab2ce;position:relative;z-index:1;box-shadow:inset 0 4px 5px #fff}
+.cake-body{width:190px;height:88px;margin:0 auto;position:relative;border-radius:10px 10px 16px 16px;background:linear-gradient(90deg,#eaa1c0,#ffe1ed 22%,#f5bfd7 75%,#e58fb4);border:1px solid #e6a1c0;box-shadow:inset 0 5px 9px #fff8,0 7px 12px #b85c851c}
+.cake-drip{position:absolute;top:-1px;width:17px;height:23px;background:#fff4f9;border-radius:0 0 12px 12px;border:1px solid #f0c4d8;border-top:0}
+.drip-one{left:29px;height:28px}.drip-two{left:86px;height:19px}.drip-three{right:27px;height:26px}
+.cake-berry{position:absolute;top:32px;left:35px;color:#d65f91;font-size:1.25rem;transform:rotate(-12deg)}
+.cake-flower{position:absolute;top:31px;right:34px;color:#fff8fc;text-shadow:0 1px 4px #c65e8c;font-size:1.5rem}
+.cake-pearl{position:absolute;color:#fff;font-size:1.6rem;text-shadow:0 0 4px #fff}
+.pearl-one{left:72px;top:46px}.pearl-two{right:68px;top:50px}
+.cake-plate{width:238px;height:15px;margin:-1px auto 0;border-radius:50%;background:linear-gradient(180deg,#fff,#f4c7da);border:1px solid #e9b6ce;box-shadow:0 6px 12px #b85c8520}
+.cake-message{margin-top:18px;color:#bc5b88;font:italic 1.4rem 'Cormorant Garamond',serif}
+.cake-submessage{margin-top:3px;color:#b77a4b;font-size:.57rem;letter-spacing:.23em;text-transform:uppercase}
+.cake-spark{position:absolute;color:#d36b9b;font-size:1.35rem;top:48%;animation:twinkle 2.8s ease-in-out infinite}
+.cake-spark-left{left:24px}.cake-spark-right{right:24px;animation-delay:1s}
+@media(max-width:600px){.aufi-cake{margin:34px auto 42px;padding:24px 12px 18px}.cake-body,.cake-top{width:175px}.cake-plate{width:215px}}
+
 /* Extra-girly styling — photo gallery only */
 .photo-section .section-kicker{color:#cf78a0}
 .photo-section h2 em{color:#d65f98}
@@ -243,6 +276,17 @@ footer{border-top-color:#b65b7b24;color:#98617b}
  <div class="section-kicker">A little moment to keep</div>
  <h2>My favourite<br><em>view is you.</em></h2>
  <p class="lead">A little picture, wrapped in a whole lot of love.</p>
+ <div class="aufi-cake" aria-label="A cute pink birthday cake celebrating Aufi turning 29">
+  <div class="cake-spark cake-spark-left">✧</div><div class="cake-spark cake-spark-right">♡</div>
+  <div class="cake-age">29</div>
+  <div class="cake-candles"><span class="cake-candle candle-two"><i>2</i></span><span class="cake-candle candle-nine"><i>9</i></span></div>
+  <div class="cake-topper">୨୧</div>
+  <div class="cake-top"></div>
+  <div class="cake-body"><span class="cake-drip drip-one"></span><span class="cake-drip drip-two"></span><span class="cake-drip drip-three"></span><span class="cake-berry">♥</span><span class="cake-flower">✿</span><span class="cake-pearl pearl-one">•</span><span class="cake-pearl pearl-two">•</span></div>
+  <div class="cake-plate"></div>
+  <div class="cake-message">Twenty-nine & lovely ♡</div>
+  <div class="cake-submessage">Happy birthday, Aufi!</div>
+ </div>
  <div class="photo-frame">
   <img src="https://i.postimg.cc/k7vBvWq1/file-00000000fd6881f4ad4773aafdb71f0a.png" alt="A special photo of Aufi" loading="lazy">
   <div class="photo-caption">A little piece of my heart, always ♡</div>
