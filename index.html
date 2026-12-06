@@ -78,6 +78,53 @@ footer{padding:42px 0 55px;text-align:center;border-top:1px solid #ffffff12;colo
 .entry-hint{display:block;margin-top:16px;color:#c9aebb;font-size:.62rem;letter-spacing:.08em}
 body.locked{overflow:hidden}
 
+
+/* A softer, extra-girly birthday palette */
+:root{--ink:#fff0f5;--wine:#f8dce8;--rose:#df82a8;--blush:#b94f7b;--cream:#54283f;--gold:#c58a54;--soft:#80566b;--line:#d98da555}
+body{color:var(--cream);background:#fff0f5}
+body:before{background:radial-gradient(ellipse at 50% 4%,#fffafd 0%,#f9dce9 42%,#f3c9dc 100%)}
+body:after{opacity:.12}
+.topbar{border-bottom-color:#b65b7b24}
+.brand{color:#b94f7b}
+.top-note{color:#98617b}
+.hero:before{border-color:#d98da544;box-shadow:0 0 0 22px #d98da510,0 0 0 52px #d98da50b,0 0 110px #e58eaa30}
+.hero:after{background:radial-gradient(circle,#ffffffa8,transparent 68%)}
+.kicker,.eyebrow,.section-kicker{color:#b77a4b}
+h1{color:#54283f;text-shadow:0 8px 45px #d98da533}
+h1 em,h2 em{color:#c75d89}
+.hero-copy{color:#80566b}.hero-copy strong{color:#63334c}
+.hero-heart{color:#d76f9b}.hero-sign{color:#98617b}
+.btn{border:1px solid #fff9fc;background:linear-gradient(120deg,#e88fb1,#c65e8c);color:white;box-shadow:0 12px 30px #c65e8c30}
+.btn:hover{box-shadow:0 16px 40px #c65e8c48}
+.btn.ghost{background:#fff9fcaa;border-color:#d98da577;color:#a94f77;box-shadow:0 5px 18px #c65e8c12}
+.scroll-hint{color:#98617b}.scroll-hint:after{color:#c58a54}
+.lead{color:#80566b}
+.date-card{border-color:#e8b6ca;background:linear-gradient(135deg,#fffafd,#fce8f0);box-shadow:0 25px 70px #b65b7b18}
+.date-big{color:#c75d89}.date-meta{border-left-color:#e8b6ca}.date-meta strong{color:#63334c}.date-meta span{color:#98617b}
+.distance{color:#98617b}.distance i{background:linear-gradient(90deg,transparent,#d9a36e,transparent)}.distance b{color:#d76f9b}
+.letter-wrap{background:linear-gradient(135deg,#e7b6ca,#d98da5,#f5d9e5)}
+.letter{background:linear-gradient(145deg,#fffafd,#fceaf1);box-shadow:0 28px 80px #a64c701c}
+.letter:after{color:#d98da51c}
+.letter-top{color:#b77a4b}.letter p{color:#70445a}.letter .salutation{color:#c75d89}
+.signature{color:#c75d89!important}.signature small{color:#b77a4b}
+.surprise-box{border-color:#e8b6ca;background:#fff9fcaa;box-shadow:0 15px 45px #b65b7b10}
+.surprise{color:#b77a4b}.music-note{color:#98617b}
+footer{border-top-color:#b65b7b24;color:#98617b}
+.footer-heart{color:#d76f9b}
+.petal{color:#d76f9b;text-shadow:0 0 12px #f5b5ce66}
+.sparkle{color:#c58a54}
+.entry-screen{background:radial-gradient(ellipse at 50% 35%,#fffafdF5,#f5d6e6f7 75%);backdrop-filter:blur(14px)}
+.entry-card{border:1px solid #e6aec5;border-radius:34px;background:linear-gradient(145deg,#fffafd,#fbe4ee);box-shadow:0 30px 90px #a64c7030,inset 0 1px #ffffff}
+.entry-card:before{border:1px dashed #d98da577;border-radius:26px}
+.entry-ornament{color:#c58a54}.entry-card .entry-kicker{color:#b77a4b}.entry-card h2{color:#54283f}.entry-card h2 em{color:#c75d89}
+.entry-card p{color:#80566b}.entry-hint{color:#98617b}
+.letter,.entry-card,.date-card,.surprise-box{position:relative}
+.letter-wrap:before{content:"✿  ♡  ✿";display:block;margin:0 auto 12px;color:#c75d89;font-size:1.1rem;letter-spacing:.5em}
+.entry-card:after{content:"୨୧";position:absolute;top:12px;right:22px;color:#d98da5;font-size:1.6rem}
+.hero-sign:before{content:"୨୧  ";color:#c75d89}
+.hero-sign:after{content:"  ୨୧";color:#c75d89}
+@media(max-width:600px){.top-note{color:#98617b}.entry-card{padding:36px 24px}}
+
 </style>
 </head>
 <body class="locked">
@@ -156,7 +203,7 @@ body.locked{overflow:hidden}
    setTimeout(()=>entry.remove(),850);
  });
  musicBtn.addEventListener('click',()=>{if(playing)pauseMusic();else startMusic()});
- const field=document.getElementById('petals'),symbols=['✧','♡','✦','❀'];function petal(){const el=document.createElement('span');el.className='petal';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.left=Math.random()*100+'vw';el.style.fontSize=(10+Math.random()*15)+'px';el.style.setProperty('--drift',(Math.random()*150-75)+'px');el.style.animationDuration=(10+Math.random()*10)+'s';field.appendChild(el);setTimeout(()=>el.remove(),21000)}setInterval(petal,1100);
+ const field=document.getElementById('petals'),symbols=['✧','♡','✦','❀','✿','୨୧'];function petal(){const el=document.createElement('span');el.className='petal';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.left=Math.random()*100+'vw';el.style.fontSize=(10+Math.random()*15)+'px';el.style.setProperty('--drift',(Math.random()*150-75)+'px');el.style.animationDuration=(10+Math.random()*10)+'s';field.appendChild(el);setTimeout(()=>el.remove(),21000)}setInterval(petal,1100);
 })();
 </script>
 </body>
