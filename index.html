@@ -64,9 +64,33 @@ footer{padding:42px 0 55px;text-align:center;border-top:1px solid #ffffff12;colo
 @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:.9;transform:scale(1.25)}}
 @media(max-width:600px){.shell{width:min(100% - 30px,1120px)}.topbar{height:65px}.top-note{font-size:.53rem;letter-spacing:.14em}.hero{min-height:calc(100svh - 65px);padding:70px 0 90px}h1{font-size:clamp(5.4rem,25vw,8rem)}section{padding:78px 0}.date-card{gap:17px;padding:24px 14px}.date-meta{padding-left:17px}.letter{padding:30px 25px}.letter p{font-size:1.2rem}.distance{font-size:.58rem;gap:8px}.distance i{width:25px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+
+.entry-screen{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 35%,#673449ee,#190d18f7 75%);backdrop-filter:blur(14px);transition:opacity .8s ease,visibility .8s ease}
+.entry-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.entry-card{width:min(100%,480px);padding:clamp(30px,7vw,55px) 28px;text-align:center;border:1px solid #f1d0d65c;border-radius:30px;background:linear-gradient(145deg,#48283beF,#241524f5);box-shadow:0 30px 100px #08040d99, inset 0 1px #ffffff18;position:relative;overflow:hidden}
+.entry-card:before{content:"";position:absolute;inset:10px;border:1px solid #f2c5d022;border-radius:22px;pointer-events:none}
+.entry-ornament{font:2.3rem 'Cormorant Garamond',serif;color:var(--gold);margin-bottom:14px}
+.entry-card .entry-kicker{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.entry-card h2{font-size:clamp(3.2rem,12vw,4.6rem);margin:15px 0 10px;line-height:.9}
+.entry-card h2 em{color:var(--blush);font-weight:400}
+.entry-card p{max-width:340px;margin:18px auto 25px;color:#e5cfd8;font:1.25rem/1.5 'Cormorant Garamond',serif}
+.entry-card .btn{position:relative;z-index:1}
+.entry-hint{display:block;margin-top:16px;color:#c9aebb;font-size:.62rem;letter-spacing:.08em}
+body.locked{overflow:hidden}
+
 </style>
 </head>
-<body>
+<body class="locked">
+<div class="entry-screen" id="entryScreen">
+ <div class="entry-card">
+  <div class="entry-ornament">✧ ♡ ✧</div>
+  <div class="entry-kicker">A little birthday surprise</div>
+  <h2>For <em>Aufi</em></h2>
+  <p>Someone far away has made something special just for you. There's a song waiting too…</p>
+  <button class="btn" id="enterBtn">Open your surprise & play our song ♫</button>
+  <span class="entry-hint">A little music, a little love, all for you.</span>
+ </div>
+</div>
 <div id="petals" aria-hidden="true"></div>
 <div class="shell">
 <nav class="topbar"><a class="brand" href="#">a little <span>♡</span> forever</a><div class="top-note">A birthday love letter · 06.12.2026</div></nav>
@@ -123,9 +147,14 @@ footer{padding:42px 0 55px;text-align:center;border-top:1px solid #ffffff12;colo
  const musicBtn=document.getElementById('musicBtn'),status=document.getElementById('musicStatus'),player=document.getElementById('player');let playing=false;
  function startMusic(){if(playing)return;player.innerHTML='<iframe title="Birthday song" width="1" height="1" src="https://www.youtube-nocookie.com/embed/tlEAEJKIatc?autoplay=1&mute=0&playsinline=1&loop=1&playlist=tlEAEJKIatc" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>';musicBtn.textContent='♫ Song started';status.textContent='A little soundtrack for your birthday ♡';playing=true}
  function pauseMusic(){player.innerHTML='';musicBtn.textContent='♫ Play our song';status.textContent='Song paused';playing=false}
- status.textContent='Trying to start your song ♡';startMusic();
- document.addEventListener('pointerdown',e=>{if(!playing&&e.target!==musicBtn&&!musicBtn.contains(e.target))startMusic()},{once:true});
- document.addEventListener('keydown',()=>{if(!playing)startMusic()},{once:true});
+ status.textContent='Your song is waiting for you ♡';
+ const entry=document.getElementById('entryScreen');
+ document.getElementById('enterBtn').addEventListener('click',()=>{
+   startMusic();
+   entry.classList.add('hide');
+   document.body.classList.remove('locked');
+   setTimeout(()=>entry.remove(),850);
+ });
  musicBtn.addEventListener('click',()=>{if(playing)pauseMusic();else startMusic()});
  const field=document.getElementById('petals'),symbols=['✧','♡','✦','❀'];function petal(){const el=document.createElement('span');el.className='petal';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.left=Math.random()*100+'vw';el.style.fontSize=(10+Math.random()*15)+'px';el.style.setProperty('--drift',(Math.random()*150-75)+'px');el.style.animationDuration=(10+Math.random()*10)+'s';field.appendChild(el);setTimeout(()=>el.remove(),21000)}setInterval(petal,1100);
 })();
